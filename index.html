@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vitachi3D · impressão 3D sob encomenda</title>
+  <meta name="description" content="Impressão 3D sob encomenda: chaveiros, decoração, organização, miniaturas de F1 e cultura pop. Escolha a peça e peça o orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#0c0814">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <!-- primeira pintura: nunca a página crua. Este script roda antes de qualquer arquivo: liga o tema (?tema=) e a
+       abertura. Com a abertura ligada, a primeira coisa pintada é a cortina escura, que já está no HTML; a página
+       monta por baixo dela. Se o JS não subir em 4 s, a cortina sai e a página aparece pronta. -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduzido) r.classList.add('reduzido');
+      var pronto = /[?&]pronto\b/.test(location.search) || reduzido || location.hash.length > 1;
+      if (!pronto) {
+        r.classList.add('abertura-on');
+        setTimeout(function () { if (!window.__pelu) r.classList.remove('abertura-on'); }, 4000);
+      }
+    })();
+  </script>
+  <style>html{--fundo:#0c0814;--escuro:#050309;background:var(--fundo)}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}.abertura{z-index:90;pointer-events:none;display:none;position:fixed;inset:0;overflow:hidden}.abertura-on .abertura{pointer-events:auto;display:block}.abertura__cortina{width:100%;height:100%;display:block;position:absolute;inset:0}.abertura__cortina path{fill:var(--escuro)}</style>
+  <script type="module" crossorigin src="./assets/index-l4XnRJ5j.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DtARIaSy.css">
+</head>
+<body>
+  <!-- a abertura: os objetos desfilam no escuro e a cortina sobe em arco (motion/abertura.js) -->
+  <div class="abertura" aria-hidden="true">
+    <svg class="abertura__cortina" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100V112H0Z"/></svg>
+    <div class="abertura__fila"></div>
+  </div>
+  <header class="nav" data-nav>
+  <a class="logo" href="#topo" aria-label="Vitachi3D, início">
+    <!-- o símbolo: o cubo da logo, três faces vazadas -->
+    <svg class="logo__simbolo" viewBox="0 0 40 40" aria-hidden="true">
+      <path fill-rule="evenodd" d="M20.00 2.90L34.03 11.00L20.00 19.10L5.97 11.00ZM14.11 11.00L20.00 14.40L25.89 11.00L20.00 7.60Z"/>
+      <path fill-rule="evenodd" d="M5.19 12.35L19.22 20.45L19.22 36.65L5.19 28.55ZM9.40 26.12L15.01 29.36L15.01 22.88L9.40 19.64Z"/>
+      <path fill-rule="evenodd" d="M20.78 20.45L34.81 12.35L34.81 28.55L20.78 36.65ZM24.99 29.36L30.60 26.12L30.60 19.64L24.99 22.88Z"/>
+    </svg>
+    <span class="logo__nome">VITACHI<b>3D</b></span>
+  </a>
+
+  <div class="nav__meio">
+    <button class="pilula nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-botao>
+      <span class="pilula__txt"><span>Menu</span><span aria-hidden="true">Menu</span></span>
+      <span class="nav__pontos" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <nav class="menu" id="menu" aria-label="Seções" data-menu hidden>
+      <ul class="menu__lista">
+        <li><a href="#topo">Início</a></li>
+        <li><a href="#servicos">Categorias</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#como">Como é feito</a></li>
+        <li><a href="#casa">A oficina</a></li>
+        <li><a href="#agendar">Orçamento</a></li>
+      </ul>
+      <p class="menu__pe rot">Impressão 3D sob encomenda,<br>orçamento pelo WhatsApp</p>
+    </nav>
+  </div>
+
+  <div class="nav__acoes">
+    <a class="pilula nav__whats" href="#agendar" data-whats><span class="pilula__txt"><span>WhatsApp</span><span aria-hidden="true">WhatsApp</span></span></a>
+    <a class="pilula pilula--cta" href="#catalogo"><span class="pilula__txt"><span>Ver catálogo</span><span aria-hidden="true">Ver catálogo</span></span></a>
+  </div>
+</header>
+
+  <main>
+    <section class="hero" id="topo">
+  <!-- a cor que o fundo ganha quando uma peça acende: um círculo que abre a partir do cursor (motion/cor.js) -->
+  <div class="hero__cor" aria-hidden="true"><i data-cor-a></i><i data-cor-b></i></div>
+
+  <div class="hero__pe">
+    <p class="rot hero__pe-e">Impressão 3D<br>sob encomenda</p>
+    <h1 class="rot hero__frase">Chaveiros, decoração, organização, F1 e cultura pop. <br>Impressos em 3D do seu jeito.</h1>
+    <p class="rot hero__pe-d">Orçamento<br>pelo WhatsApp</p>
+  </div>
+</section>
+
+    <section class="manifesto" id="jeito" data-cena data-tema="escuro">
+  <p class="rot manifesto__selo">Nosso jeito</p>
+  <p class="rot manifesto__chamada">Na Vitachi3D, cada peça<br>nasce camada<br>por camada</p>
+  <!-- o texto acende letra a letra conforme passa pela altura de leitura (motion/acende.js) -->
+  <p class="manifesto__texto" data-acende><span class="acende__t">Comprar pronto é fácil. Difícil é achar no tamanho e na cor que você quer. Aqui você escolhe no catálogo, conta o que mudar e a gente imprime sob encomenda, camada por camada.</span></p>
+</section>
+
+    <!-- Categorias: o rótulo e a pilha ficam presos na tela enquanto os cinco cartões entram, um de cada lado, e assentam
+     uns sobre os outros (motion/pilha.js). Cada cartão tem a cor da categoria, a mesma que as peças dela acendem no hero.
+     data-lado: de que lado o cartão entra (-1 esquerda, 1 direita). O id é o destino do clique na peça do hero. -->
+<section class="servicos" id="servicos" data-cena data-tema="escuro">
+  <div class="servicos__palco">
+    <h2 class="rot servicos__rotulo">O que a gente imprime</h2>
+    <div class="pilha" data-pilha>
+      <article class="cartao" id="chaveiros" data-lado="-1" style="--cor: var(--pop-4)">
+        <p class="rot cartao__topo"><span>(1)</span><span>Chaveiros</span></p>
+        <h3 class="cartao__titulo">Chaveiros<br>com nome</h3>
+        <p class="rot cartao__texto">Com nome, logo ou formato. Por unidade ou em lote.</p>
+        <a class="cartao__ir" href="#catalogo" aria-label="Ver Chaveiros com nome no catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        <figure class="cartao__foto"><img src="./img/fotos/brindes.webp" alt="Vários chaveiros coloridos impressos em 3D sobre a bancada" loading="lazy" decoding="async" width="900" height="900"></figure>
+      </article>
+      <article class="cartao" id="decoracao" data-lado="1" style="--cor: var(--pop-3)">
+        <p class="rot cartao__topo"><span>(2)</span><span>Casa</span></p>
+        <h3 class="cartao__titulo">Decoração</h3>
+        <p class="rot cartao__texto">Vasos e luminárias que você não acha na loja.</p>
+        <a class="cartao__ir" href="#catalogo" aria-label="Ver Decoração no catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        <figure class="cartao__foto"><img src="./img/fotos/decoracao.webp" alt="Vaso e luminária impressos em 3D numa estante" loading="lazy" decoding="async" width="900" height="900"></figure>
+      </article>
+      <article class="cartao" id="organizacao" data-lado="-1" style="--cor: var(--pop-1)">
+        <p class="rot cartao__topo"><span>(3)</span><span>Mesa</span></p>
+        <h3 class="cartao__titulo">Organização</h3>
+        <p class="rot cartao__texto">Porta-trecos, suportes e caixinhas para a mesa.</p>
+        <a class="cartao__ir" href="#catalogo" aria-label="Ver Organização no catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        <figure class="cartao__foto"><img src="./img/objetos/organizador.webp" alt="Organizador de mesa impresso em 3D em verde-água e branco" loading="lazy" decoding="async" width="900" height="900"></figure>
+      </article>
+      <article class="cartao" id="f1" data-lado="1" style="--cor: var(--pop-2)">
+        <p class="rot cartao__topo"><span>(4)</span><span>Miniaturas</span></p>
+        <h3 class="cartao__titulo">Miniaturas<br>de F1</h3>
+        <p class="rot cartao__texto">Carros de corrida em miniatura, para estante ou mesa.</p>
+        <a class="cartao__ir" href="#catalogo" aria-label="Ver Miniaturas de F1 no catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        <figure class="cartao__foto"><img src="./img/objetos/f1.webp" alt="Miniatura de carro de Fórmula 1 impressa em 3D em vermelho e preto" loading="lazy" decoding="async" width="900" height="900"></figure>
+      </article>
+      <article class="cartao" id="pop" data-lado="-1" style="--cor: var(--pop-6)">
+        <p class="rot cartao__topo"><span>(5)</span><span>Em alta</span></p>
+        <h3 class="cartao__titulo">Cultura<br>pop</h3>
+        <p class="rot cartao__texto">Dragões articulados, games e RPG: o que está em alta.</p>
+        <a class="cartao__ir" href="#catalogo" aria-label="Ver Cultura pop no catálogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+        <figure class="cartao__foto"><img src="./img/fotos/miniaturas.webp" alt="Mão segurando um dragão articulado impresso em 3D" loading="lazy" decoding="async" width="900" height="900"></figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- Catálogo: as peças com descrição e como é feita, sem preço. "Pedir orçamento" escolhe a peça na frase do
+     orçamento (data-servico = o texto da opção no select "servico" de agendar.html) e rola até lá. -->
+<section class="catalogo" id="catalogo" data-tema="escuro">
+  <div class="catalogo__cab">
+    <h2 class="rot catalogo__rotulo">Catálogo</h2>
+    <p class="catalogo__titulo">Escolha a peça. <br>Tamanho e cor, a gente acerta com você.</p>
+  </div>
+  <div class="catalogo__grade">
+    <article class="peca" style="--cor: var(--pop-4)">
+      <figure class="peca__foto"><img src="./img/objetos/chaveiro-nome-p.webp" alt="Chaveiros com nome impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Chaveiros</p>
+        <h3 class="peca__nome">Chaveiros com nome</h3>
+        <p class="peca__desc">Com o nome que quiser, em duas cores.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>O nome sai em relevo e em outra cor, na mesma peça.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="chaveiros com nome"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-3)">
+      <figure class="peca__foto"><img src="./img/objetos/chaveiro-fidget-p.webp" alt="Chaveiros fidget impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Chaveiros</p>
+        <h3 class="peca__nome">Chaveiros fidget</h3>
+        <p class="peca__desc">De clicar, girar e deslizar. Viciam.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Impressos já montados, com peças que se mexem.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="chaveiros fidget"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-4)">
+      <figure class="peca__foto"><img src="./img/objetos/chaveiro-p.webp" alt="Chaveiros com formato impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Chaveiros</p>
+        <h3 class="peca__nome">Chaveiros com formato</h3>
+        <p class="peca__desc">Estrela, coração, raio ou a logo da sua marca.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Duas cores na mesma peça. Também em lote.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="chaveiros com formato"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-2)">
+      <figure class="peca__foto"><img src="./img/objetos/abajur-p.webp" alt="Abajur pregueado impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Decoração</p>
+        <h3 class="peca__nome">Abajur pregueado</h3>
+        <p class="peca__desc">Luz suave com cúpula pregueada.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Cúpula translúcida impressa em espiral, sem emenda.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um abajur pregueado"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-3)">
+      <figure class="peca__foto"><img src="./img/objetos/vaso-p.webp" alt="Vaso geométrico impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Decoração</p>
+        <h3 class="peca__nome">Vaso geométrico</h3>
+        <p class="peca__desc">Vaso facetado para planta ou flor seca.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Impresso em espiral contínua, sem emenda.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um vaso geométrico"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-5)">
+      <figure class="peca__foto"><img src="./img/objetos/luminaria-p.webp" alt="Luminária lunar impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Decoração</p>
+        <h3 class="peca__nome">Luminária lunar</h3>
+        <p class="peca__desc">Uma lua cheia de crateras que acende.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Paredes finas para a luz atravessar.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="uma luminária lunar"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-1)">
+      <figure class="peca__foto"><img src="./img/objetos/organizador-p.webp" alt="Organizador de mesa impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Organização</p>
+        <h3 class="peca__nome">Organizador de mesa</h3>
+        <p class="peca__desc">Porta-canetas em módulos, nas cores que quiser.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Módulos que se encaixam: você escolhe quantos.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um organizador de mesa"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-6)">
+      <figure class="peca__foto"><img src="./img/objetos/organizador-gaveta-p.webp" alt="Organizador de gaveta impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Organização</p>
+        <h3 class="peca__nome">Organizador de gaveta</h3>
+        <p class="peca__desc">Caixinhas que se encaixam e arrumam a gaveta.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Módulos de vários tamanhos, montados sob medida.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um organizador de gaveta"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-3)">
+      <figure class="peca__foto"><img src="./img/objetos/porta-chaves-p.webp" alt="Porta-chaves de parede impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Organização</p>
+        <h3 class="peca__nome">Porta-chaves de parede</h3>
+        <p class="peca__desc">Ganchos para as chaves e um lugar para as cartas.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Peça única, com os ganchos em outra cor.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um porta-chaves de parede"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-3)">
+      <figure class="peca__foto"><img src="./img/objetos/caixa-hex-p.webp" alt="Caixinha hexagonal impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Organização</p>
+        <h3 class="peca__nome">Caixinha hexagonal</h3>
+        <p class="peca__desc">Para joia, lembrancinha ou presente.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Corpo e tampa com encaixe justo.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="uma caixinha hexagonal"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-5)">
+      <figure class="peca__foto"><img src="./img/objetos/celular-p.webp" alt="Suporte de celular impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Organização</p>
+        <h3 class="peca__nome">Suporte de celular</h3>
+        <p class="peca__desc">Celular ou tablet no ângulo certo.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Com passagem para o cabo do carregador.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um suporte de celular"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-2)">
+      <figure class="peca__foto"><img src="./img/objetos/f1-p.webp" alt="Miniatura de F1 impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Miniaturas de F1</p>
+        <h3 class="peca__nome">Miniatura de F1</h3>
+        <p class="peca__desc">Carro de corrida detalhado para estante ou mesa.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Impresso em partes e montado, nas cores que quiser.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="uma miniatura de F1"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-1)">
+      <figure class="peca__foto"><img src="./img/objetos/dragao-p.webp" alt="Dragão articulado impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Cultura pop</p>
+        <h3 class="peca__nome">Dragão articulado</h3>
+        <p class="peca__desc">Escamas que se mexem, sem montagem.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Sai da impressora já articulado, numa peça só.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um dragão articulado"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-2)">
+      <figure class="peca__foto"><img src="./img/objetos/polvo-p.webp" alt="Polvo flexível impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Cultura pop</p>
+        <h3 class="peca__nome">Polvo flexível</h3>
+        <p class="peca__desc">Tentáculos soltos, bom de mesa e de brinde.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Impresso articulado, em cor viva ou degradê.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um polvo flexível"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-5)">
+      <figure class="peca__foto"><img src="./img/objetos/dados-p.webp" alt="Torre de dados RPG impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Cultura pop</p>
+        <h3 class="peca__nome">Torre de dados RPG</h3>
+        <p class="peca__desc">Torre com bandeja para a mesa de RPG.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Rampas por dentro que embaralham o dado.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="uma torre de dados de RPG"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca" style="--cor: var(--pop-4)">
+      <figure class="peca__foto"><img src="./img/objetos/controle-p.webp" alt="Suporte de controle impresso em 3D" loading="lazy" decoding="async"></figure>
+      <div class="peca__info">
+        <p class="rot peca__cat">Cultura pop</p>
+        <h3 class="peca__nome">Suporte de controle</h3>
+        <p class="peca__desc">Suporte de mesa para o seu controle.</p>
+        <p class="peca__como"><span class="rot">Como é feito</span>Encaixe feito para o modelo do seu controle.</p>
+        <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="um suporte de controle"><span class="pilula__txt"><span>Pedir orçamento</span><span aria-hidden="true">Pedir orçamento</span></span></a>
+      </div>
+    </article>
+    <article class="peca peca--sob">
+      <p class="rot peca__cat">Sob medida</p>
+      <h3 class="peca__nome">Não achou o que queria?</h3>
+      <p class="peca__desc">Manda a ideia, uma foto ou o link do modelo. A gente imprime no tamanho e nas cores que você quiser.</p>
+      <a class="pilula pilula--cta peca__pedir" href="#agendar" data-servico="uma peça sob medida"><span class="pilula__txt"><span>Pedir peça sob medida</span><span aria-hidden="true">Pedir peça sob medida</span></span></a>
+    </article>
+  </div>
+</section>
+
+    <!-- Como é feito: outro parágrafo que acende com a leitura, com três trechos sublinhados. Passar o mouse num trecho
+     (ou focar, ou tocar) enche o sublinhado como marca-texto e abre a pilha de imagens dele (motion/trechos.js).
+     data-trecho liga o trecho à pilha (data-pilha-de). -->
+<section class="como" id="como" data-cena data-tema="escuro">
+  <h2 class="rot como__rotulo">Como é feito</h2>
+  <p class="como__texto" data-acende><span class="acende__t">Você escolhe a peça e chama no WhatsApp. A gente acerta <span class="trecho" data-trecho="modelo" tabindex="0">o tamanho e as cores</span>, imprime <span class="trecho" data-trecho="camadas" tabindex="0">camada por camada</span> e faz <span class="trecho" data-trecho="acabamento" tabindex="0">o acabamento à mão</span> antes de entregar.</span></p>
+
+  <div class="tpilha" data-pilha-de="modelo" aria-hidden="true">
+    <figure class="tp tp--foto"><img src="./img/fotos/miniaturas.webp" alt="" loading="lazy" decoding="async" width="900" height="675"></figure>
+    <div class="tp tp--ficha">
+      <p class="rot tp__cab"><span>Pedido</span><span>Exemplo</span></p>
+      <p class="tp__nome">Dragão</p>
+      <p class="tp__sub">Roxo e prata · 20 cm</p>
+      <ul class="tp__notas">
+        <li>Articulado, sem montagem</li>
+        <li>Roxo, preto e prata</li>
+        <li>Acabamento à mão</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tpilha" data-pilha-de="camadas" aria-hidden="true">
+    <figure class="tp tp--foto"><img src="./img/fotos/camadas.webp" alt="" loading="lazy" decoding="async" width="900" height="675"></figure>
+    <figure class="tp tp--foto"><img src="./img/fotos/mesa.webp" alt="" loading="lazy" decoding="async" width="900" height="675"></figure>
+  </div>
+  <div class="tpilha" data-pilha-de="acabamento" aria-hidden="true">
+    <figure class="tp tp--foto"><img src="./img/fotos/acabamento.webp" alt="" loading="lazy" decoding="async" width="900" height="675"></figure>
+    <div class="tp tp--aviso">
+      <p class="rot tp__cab"><span>Vitachi3D</span><span>agora</span></p>
+      <p class="tp__msg">Seu dragão saiu da impressora. Olha a foto!</p>
+    </div>
+  </div>
+</section>
+
+    <!-- A oficina: seção com a borda de cima em arco. A peça recortada fica enorme e continua por trás da fileira de baixo.
+     Quando chegar a foto dos donos (recortada, da cintura para cima), ela entra no lugar da torre. -->
+<section class="casa" id="casa" data-cena>
+  <div class="casa__cor" aria-hidden="true"><i data-cor-a></i><i data-cor-b></i></div>
+  <h2 class="casa__titulo">Feito aqui, <br>peça por peça</h2>
+  <div class="casa__meio">
+    <p class="rot casa__e">Cada peça é impressa, conferida e embalada à mão, do jeito que você pediu.</p>
+    <figure class="casa__foto">
+      <img src="./img/objetos/dados.webp" srcset="./img/objetos/dados-p.webp 332w, ./img/objetos/dados.webp 528w" sizes="(max-width: 760px) 96vw, 56vw" width="528" height="891" alt="Torre de dados de RPG impressa em 3D, cinza com detalhes roxos" loading="lazy" decoding="async">
+    </figure>
+    <div class="casa__d">
+      <p class="rot">Viu um modelo que curtiu? Manda o link que a gente imprime.</p>
+      <a class="rot sub" href="#agendar">Pedir um orçamento</a>
+    </div>
+  </div>
+</section>
+
+    <!-- Mais ideias: segunda fileira de peças, com o mesmo hover de cor do hero. Sobe por cima do pé da foto da
+     impressora. O clique leva ao orçamento com a peça já escolhida (data-servico). -->
+<section class="loja" id="loja" data-cena>
+  <div class="loja__cor" aria-hidden="true"><i data-cor-a></i><i data-cor-b></i></div>
+  <div class="vitrine" data-vitrine>
+    <button class="obj" type="button" data-obj="vaso" data-servico="um vaso geométrico" data-rotulo="Vaso|geométrico" data-cor="1" data-prof="10"
+      style="--dx:-470; --dy:-10; --h:440; --ar:0.5675; --z:2; --mdx:-110; --mdy:-60; --mh:220">
+      <img src="./img/objetos/dados.webp" srcset="./img/objetos/vaso-p.webp 318w, ./img/objetos/vaso.webp 530w" sizes="(max-width: 760px) 32vw, 18vw" alt="" loading="lazy" decoding="async" draggable="false">
+      <span class="sr">Vaso geométrico</span>
+    </button>
+    <button class="obj" type="button" data-obj="polvo" data-servico="um polvo flexível" data-rotulo="Polvo|flexível" data-cor="2" data-prof="16"
+      style="--dx:-170; --dy:80; --h:280; --ar:1.4327; --z:3; --mdx:40; --mdy:-170; --mh:110">
+      <img src="./img/objetos/polvo.webp" srcset="./img/objetos/polvo-p.webp 560w, ./img/objetos/polvo.webp 798w" sizes="(max-width: 760px) 34vw, 19vw" alt="" loading="lazy" decoding="async" draggable="false">
+      <span class="sr">Polvo flexível</span>
+    </button>
+    <button class="obj" type="button" data-obj="caixa-hex" data-servico="uma caixinha hexagonal" data-rotulo="Caixinha|hexagonal" data-cor="3" data-prof="26"
+      style="--dx:160; --dy:120; --h:240; --ar:1.4560; --z:5; --mdx:-40; --mdy:140; --mh:100">
+      <img src="./img/objetos/caixa-hex.webp" srcset="./img/objetos/caixa-hex-p.webp 560w, ./img/objetos/caixa-hex.webp 629w" sizes="(max-width: 760px) 30vw, 15vw" alt="" loading="lazy" decoding="async" draggable="false">
+      <span class="sr">Caixinha hexagonal</span>
+    </button>
+    <button class="obj" type="button" data-obj="celular" data-servico="um suporte de celular" data-rotulo="Suporte de|celular" data-cor="2" data-prof="14"
+      style="--dx:470; --dy:-20; --h:420; --ar:0.6897; --z:3; --mdx:110; --mdy:60; --mh:200">
+      <img src="./img/objetos/celular.webp" srcset="./img/objetos/celular-p.webp 386w, ./img/objetos/celular.webp 580w" sizes="(max-width: 760px) 34vw, 18vw" alt="" loading="lazy" decoding="async" draggable="false">
+      <span class="sr">Suporte de celular</span>
+    </button>
+  </div>
+  <p class="rot loja__pe">Clique numa peça para pedir o orçamento dela. <br>Não achou o que queria? A gente imprime sob medida.</p>
+</section>
+
+    <!-- Orçamento: o fecho. O pedido é uma frase com lacunas, na mesma letra dos parágrafos da página; enviar abre o
+     WhatsApp com a frase pronta (motion/agendar.js; o número fica em src/config.js). Os botões do catálogo e as peças
+     da fileira chegam aqui com a peça já escolhida (data-servico = o texto de uma opção do select "servico"). -->
+<section class="agendar" id="agendar" data-cena data-fecho data-tema="escuro">
+  <h2 class="rot agendar__rotulo">Pedir orçamento</h2>
+  <form class="recado" data-recado novalidate>
+    <p class="recado__frase">
+      Oi, Vitachi3D! Aqui é
+      <label class="campo"><span class="sr">Seu nome</span><input type="text" name="nome" placeholder="seu nome" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required></label>
+      e eu queria um orçamento de
+      <label class="campo campo--escolha"><span class="sr">Qual peça</span><select name="servico">
+        <option>chaveiros com nome</option>
+        <option>chaveiros fidget</option>
+        <option>chaveiros com formato</option>
+        <option>um abajur pregueado</option>
+        <option>um vaso geométrico</option>
+        <option>uma luminária lunar</option>
+        <option>um organizador de mesa</option>
+        <option>um organizador de gaveta</option>
+        <option>um porta-chaves de parede</option>
+        <option>uma caixinha hexagonal</option>
+        <option>um suporte de celular</option>
+        <option>uma miniatura de F1</option>
+        <option>um dragão articulado</option>
+        <option>um polvo flexível</option>
+        <option>uma torre de dados de RPG</option>
+        <option>um suporte de controle</option>
+        <option>uma peça sob medida</option>
+      </select></label>
+      <label class="campo campo--escolha"><span class="sr">Cores</span><select name="cores">
+        <option>em uma cor só</option>
+        <option>em duas cores</option>
+        <option>colorido, até 4 cores</option>
+        <option>na cor que vocês sugerirem</option>
+      </select></label>,
+      quantidade:
+      <label class="campo campo--escolha"><span class="sr">Quantidade</span><select name="quantidade">
+        <option>1 unidade</option>
+        <option>de 2 a 10 unidades</option>
+        <option>de 11 a 50 unidades</option>
+        <option>mais de 50 unidades</option>
+      </select></label>.
+      Detalhes:
+      <label class="campo"><span class="sr">Detalhes do pedido (opcional)</span><input type="text" name="detalhes" placeholder="nome, tamanho, cor" enterkeyhint="done"></label>.
+    </p>
+    <div class="recado__pe">
+      <button class="pilula pilula--cta recado__enviar" type="submit"><span class="pilula__txt"><span>Chamar no WhatsApp</span><span aria-hidden="true">Chamar no WhatsApp</span></span></button>
+      <p class="rot recado__aviso" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+
+  <footer class="rodape">
+    <p class="rot">Chaveiros, decoração,<br>organização, F1 e pop</p>
+    <p class="rot">Orçamento e pedidos<br>pelo WhatsApp</p>
+    <p class="rot"><a class="sub" href="#agendar" data-whats>(11) 99623-1152</a><br><a class="sub" href="#topo">Voltar ao começo</a></p>
+    <p class="rot rodape__marca">© 2026 Vitachi3D<br>Impressão 3D sob encomenda</p>
+  </footer>
+  <!-- o último bloco da página: aqui a fileira de peças do hero volta pelos lados e fecha a página como ela
+       começou (motion/objetos.js) -->
+  <div class="volta" data-volta aria-hidden="true"></div>
+</section>
+
+  </main>
+  <!-- Os objetos do hero: uma camada presa à tela, por cima da página. Cada um é uma peça do catálogo.
+     Posição no hero em unidades do desenho (1440 × 824), a partir do centro da tela: --dx, --dy e a altura --h
+     (no celular, 390 × 760: --mdx, --mdy, --mh). --ar é a proporção da imagem (largura ÷ altura).
+     Na rolagem cada um sai por um lado (data-lado) até a altura --ey (--mey no celular).
+     data-rotulo é o texto do rótulo do cursor ("|" quebra a linha); data-cor, a cor que o fundo ganha (--pop-N);
+     data-vai, o cartão da categoria para onde o clique leva. -->
+<div class="objetos" data-objetos>
+  <button class="obj" type="button" data-obj="abajur" data-vai="decoracao" data-rotulo="Decoração" data-cor="2" data-lado="-1" data-prof="10"
+    style="--dx:-250; --dy:-70; --h:400; --ar:0.6873; --ey:-100; --z:1; --mdx:-100; --mdy:-200; --mh:190; --mey:-90">
+    <img src="./img/objetos/abajur.webp" srcset="./img/objetos/abajur-p.webp 385w, ./img/objetos/abajur.webp 545w" sizes="(max-width: 760px) 34vw, 19vw" alt="" decoding="async" draggable="false">
+    <span class="sr">Abajur pregueado</span>
+  </button>
+  <button class="obj" type="button" data-obj="organizador" data-vai="organizacao" data-rotulo="Organização" data-cor="3" data-lado="-1" data-prof="16"
+    style="--dx:-500; --dy:20; --h:440; --ar:0.5743; --ey:250; --z:2; --mdx:-100; --mdy:175; --mh:220; --mey:210">
+    <img src="./img/objetos/organizador.webp" srcset="./img/objetos/organizador-p.webp 322w, ./img/objetos/organizador.webp 479w" sizes="(max-width: 760px) 34vw, 18vw" alt="" decoding="async" fetchpriority="high" draggable="false">
+    <span class="sr">Organizador de mesa</span>
+  </button>
+  <button class="obj" type="button" data-obj="chaveiro-fidget" data-vai="chaveiros" data-rotulo="Chaveiros|fidget" data-cor="3" data-lado="-1" data-prof="22"
+    style="--dx:380; --dy:200; --h:210; --ar:1.6987; --ey:70; --z:3; --mdx:90; --mdy:170; --mh:95; --mey:60">
+    <img src="./img/objetos/chaveiro-fidget.webp" srcset="./img/objetos/chaveiro-fidget-p.webp 560w, ./img/objetos/chaveiro-fidget.webp 671w" sizes="(max-width: 760px) 38vw, 20vw" alt="" decoding="async" fetchpriority="high" draggable="false">
+    <span class="sr">Chaveiros fidget</span>
+  </button>
+  <button class="obj" type="button" data-obj="f1" data-vai="f1" data-rotulo="Miniaturas|de F1" data-cor="5" data-lado="-1" data-prof="14"
+    style="--dx:30; --dy:30; --h:255; --ar:1.9518; --ey:-340; --z:5; --mdx:0; --mdy:-10; --mh:105; --mey:-310">
+    <img src="./img/objetos/f1.webp" srcset="./img/objetos/f1-p.webp 560w, ./img/objetos/f1.webp 648w" sizes="(max-width: 760px) 38vw, 20vw" alt="" decoding="async" fetchpriority="high" draggable="false">
+    <span class="sr">Miniatura de F1</span>
+  </button>
+  <button class="obj" type="button" data-obj="chaveiro-nome" data-vai="chaveiros" data-rotulo="Chaveiros|com nome" data-cor="6" data-lado="1" data-prof="9"
+    style="--dx:505; --dy:-125; --h:290; --ar:1.1847; --ey:-170; --z:5; --mdx:95; --mdy:-190; --mh:130; --mey:-150">
+    <img src="./img/objetos/chaveiro-nome.webp" srcset="./img/objetos/chaveiro-nome-p.webp 560w, ./img/objetos/chaveiro-nome.webp 635w" sizes="(max-width: 760px) 32vw, 18vw" alt="" decoding="async" draggable="false">
+    <span class="sr">Chaveiros com nome</span>
+  </button>
+</div>
+
+  <div class="rotulo" aria-hidden="true"><span class="rotulo__txt"></span></div>
+</body>
+</html>
